@@ -1,0 +1,75 @@
+"""Централизованные константы проекта Story Writer.
+
+Здесь собраны все «магические строки»: имена файлов и папок внутри проекта
+рассказа, маркеры секций в ответе LLM и плейсхолдеры шаблона промпта.
+Изменение значения в этом файле не должно требовать правок в других модулях.
+"""
+
+from __future__ import annotations
+
+# --- Кодировка файлов ---------------------------------------------------------
+
+ENCODING: str = "utf-8"
+
+# --- Имена файлов внутри проекта рассказа ------------------------------------
+
+STORY_FILENAME: str = "story.tex"
+INFO_FILENAME: str = "info.md"
+SYSTEM_PROMPT_FILENAME: str = "system_prompt.md"
+PROMPT_TEMPLATE_FILENAME: str = "prompt_template.txt"
+
+# --- Имена папок внутри проекта рассказа -------------------------------------
+
+ILLUSTRATIONS_DIRNAME: str = "illustrations"
+PROMPT_HISTORY_DIRNAME: str = "prompt_history"
+
+# --- Маркеры секций в ответе LLM ---------------------------------------------
+# Формат разметки ответа модели. Каждая секция начинается со своего маркера
+# на отдельной строке. Секция ILLUSTRATION может повторяться несколько раз.
+
+MARKER_STORY: str = "===STORY==="
+MARKER_LORE: str = "===LORE==="
+MARKER_ILLUSTRATION: str = "===ILLUSTRATION==="
+MARKER_NEXT_HINTS: str = "===NEXT_PROMPT_HINTS==="
+
+# Полный упорядоченный список маркеров (удобно для парсера).
+ALL_MARKERS: tuple[str, ...] = (
+    MARKER_STORY,
+    MARKER_LORE,
+    MARKER_ILLUSTRATION,
+    MARKER_NEXT_HINTS,
+)
+
+# --- Плейсхолдеры шаблона промпта --------------------------------------------
+# Используются в prompt_template.txt в фигурных скобках, например: {lore}
+
+PLACEHOLDER_SYSTEM_PROMPT: str = "system_prompt"
+PLACEHOLDER_LORE: str = "lore"
+PLACEHOLDER_LAST_TEXT: str = "last_text"
+PLACEHOLDER_CHAPTER: str = "chapter"
+PLACEHOLDER_NEXT_HINTS: str = "next_hints"
+
+ALL_PLACEHOLDERS: tuple[str, ...] = (
+    PLACEHOLDER_SYSTEM_PROMPT,
+    PLACEHOLDER_LORE,
+    PLACEHOLDER_LAST_TEXT,
+    PLACEHOLDER_CHAPTER,
+    PLACEHOLDER_NEXT_HINTS,
+)
+
+# --- Нумерация файлов истории промптов ---------------------------------------
+
+PROMPT_HISTORY_PREFIX: str = ""          # префикс имени файла промпта
+PROMPT_HISTORY_SUFFIX: str = "_prompt"   # суффикс перед расширением
+PROMPT_HISTORY_EXT: str = ".txt"
+PROMPT_HISTORY_NUM_WIDTH: int = 4        # ширина номера: 0001, 0002, ...
+
+# --- Нумерация иллюстраций ----------------------------------------------------
+
+ILLUSTRATION_NUM_WIDTH: int = 3          # 001, 002, ...
+ILLUSTRATION_PROMPT_EXT: str = ".txt"
+ILLUSTRATION_IMAGE_EXT: str = ".png"
+
+# --- Сборка промпта ---
+#: Сколько последних абзацев рассказа подставлять в плейсхолдер {last_text}.
+LAST_TEXT_PARAGRAPHS = 3
