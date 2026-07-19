@@ -132,7 +132,6 @@ def test_process_response_full(
     assert "Ты писатель." in view.get_generated_prompt()
     assert "Опиши дорогу." in view.get_generated_prompt()
     assert presenter.project.illustrations.count() == 1  # type: ignore[union-attr]
-    assert presenter.project.illustrations.count() == 1  # type: ignore[union-attr]
 
 
 def test_process_empty_response(

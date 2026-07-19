@@ -73,3 +73,22 @@ ILLUSTRATION_IMAGE_EXT: str = ".png"
 # --- Сборка промпта ---
 #: Сколько последних абзацев рассказа подставлять в плейсхолдер {last_text}.
 LAST_TEXT_PARAGRAPHS = 3
+
+
+# --- Вставка иллюстраций в LaTeX ---
+#: Плейсхолдер пути внутри шаблона иллюстрации (заменяется через str.replace,
+#: чтобы фигурные скобки LaTeX не конфликтовали со str.format).
+ILLUSTRATION_PATH_PLACEHOLDER: str = "%PATH%"
+
+#: Шаблон LaTeX-блока для вставки картинки в story.tex.
+#: %PATH% — относительный путь к png от корня проекта (illustrations/NNN.png).
+ILLUSTRATION_LATEX_TEMPLATE: str = (
+    "\\begin{figure}[h]\n"
+    "  \\centering\n"
+    "  \\includegraphics[width=0.8\\textwidth]{%PATH%}\n"
+    "  \\caption{}\n"
+    "\\end{figure}"
+)
+
+#: Разделитель между промптами иллюстраций в поле view.
+ILLUSTRATION_PROMPTS_SEPARATOR: str = "\n\n---\n\n"

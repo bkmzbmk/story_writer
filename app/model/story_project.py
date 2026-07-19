@@ -226,7 +226,9 @@ class StoryProject:
         self._fm.copy_binary(source, dest)
 
         rel_path = dest.relative_to(self._layout.root).as_posix()
-        latex_block = config.ILLUSTRATION_LATEX_TEMPLATE.format(path=rel_path)
+        latex_block = config.ILLUSTRATION_LATEX_TEMPLATE.replace(
+            config.ILLUSTRATION_PATH_PLACEHOLDER, rel_path
+        )
         self.story_text.append(latex_block)
 
         return number, rel_path
