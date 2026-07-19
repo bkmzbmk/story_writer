@@ -65,8 +65,9 @@ class MainPresenter:
             self._project = None
             return
         self._load_project_into_view()
+        self._generate_and_show_prompt()
         self._view.set_title(Path(directory).name)
-        self._view.show_message("Проект создан.")
+        self._view.show_message("Проект создан. Стартовый промпт готов.")
 
     def on_open_project(self) -> None:
         """Открывает существующий проект из выбранной папки."""
@@ -84,8 +85,9 @@ class MainPresenter:
             return
         self._project = project
         self._load_project_into_view()
+        self._generate_and_show_prompt()
         self._view.set_title(Path(directory).name)
-        self._view.show_message("Проект открыт.")
+        self._view.show_message("Проект открыт. Промпт для продолжения готов.")
 
     def on_save_project(self) -> None:
         """Сохраняет текущее состояние полей в проект на диск."""
@@ -127,8 +129,7 @@ class MainPresenter:
         self._refresh_illustration_prompts()
 
         # Сразу собрать новый промпт из свежих подсказок.
-        prompt = self._project.build_prompt(next_hints=result.next_hints)
-        self._view.set_generated_prompt(prompt)
+        self._generate_and_show_prompt(next_hints=result.next_hints)
 
         # Сохранить изменения на диск.
         try:
@@ -197,6 +198,16 @@ class MainPresenter:
         self._view.set_generated_prompt("")
         self._refresh_illustration_prompts()
 
+    def _generate_and_show_prompt(self, next_hints: str = "") -> None:
+        """Собирает промпт из текущего состояния и показывает его во view.
+
+        Промпт сохраняется в историю. Используется и при старте проекта
+        (стартовый промпт), и после обработки ответа LLM.
+        """
+        assert self._project is not None
+        prompt = self._project.build_prompt(next_hints=next_hints)
+        self._view.set_generated_prompt(prompt)
+
     def _collect_view_into_project(self) -> None:
         """Забирает редактируемые поля из view в модель (без сохранения)."""
         assert self._project is not None
@@ -213,6 +224,15 @@ class MainPresenter:
         self._view.set_illustration_prompts(
             config.ILLUSTRATION_PROMPTS_SEPARATOR.join(prompts)
         )
+
+    def on_generate_prompt(self) -> None:
+        """Генерирует промпт из текущих полей (системный промпт, лор, текст)."""
+        if not self._has_project():
+            return
+        # Забираем свежие правки пользователя в модель.
+        self._collect_view_into_project()
+        self._generate_and_show_prompt()
+        self._view.show_message("Промпт сгенерирован.")
 
     # ------------------------------------------------------------------ #
     # Прочее

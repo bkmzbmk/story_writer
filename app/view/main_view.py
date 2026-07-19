@@ -159,6 +159,9 @@ class MainView:
         ttk.Button(
             bar, text="Добавить картинку", command=self._on_add_image
         ).pack(side=tk.LEFT, padx=2)
+        ttk.Button(
+            bar, text="Сгенерировать промпт", command=self._on_generate_prompt
+        ).pack(side=tk.LEFT, padx=2)
 
     def _build_statusbar(self) -> None:
         self._status = tk.StringVar(value="Готово.")
@@ -202,6 +205,9 @@ class MainView:
 
     def _on_about(self) -> None:
         messagebox.showinfo("О программе", _ABOUT_TEXT, parent=self._root)
+
+    def _on_generate_prompt(self) -> None:
+        self._call("on_generate_prompt")
 
     # ------------------------------------------------------------------ #
     # Вспомогательное: работа с текстовыми виджетами
