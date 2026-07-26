@@ -73,7 +73,11 @@ class PromptTemplate:
 
     @classmethod
     def default(cls) -> "PromptTemplate":
-        """Возвращает шаблон по умолчанию со всеми плейсхолдерами."""
+        """Возвращает шаблон по умолчанию со всеми плейсхолдерами.
+
+        В конце добавляется инструкция формата ответа, чтобы LLM размечала
+        ответ маркерами, понятными ResponseParser.
+        """
         text = (
             "{system_prompt}\n\n"
             "=== ЛОР И ЛИНИЯ ПОВЕСТВОВАНИЯ ===\n"
@@ -83,6 +87,7 @@ class PromptTemplate:
             "=== ТЕКУЩАЯ ГЛАВА ===\n"
             "{chapter}\n\n"
             "=== ПОДСКАЗКИ ДЛЯ ПРОДОЛЖЕНИЯ ===\n"
-            "{next_hints}\n"
+            "{next_hints}\n\n"
+            + config.RESPONSE_FORMAT_INSTRUCTION
         )
         return cls(text)
